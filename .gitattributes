@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+src/routeTree.gen.ts linguist-generated=true
+src/api/schema.gen.ts linguist-generated=true
