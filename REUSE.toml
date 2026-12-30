@@ -1,0 +1,13 @@
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "The RuDDI OS contributors"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+[[annotations]]
+path = ["pnpm-lock.yaml", "src/routeTree.gen.ts", "src/api/schema.gen.ts", "openapi/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "The RuDDI OS contributors"
+SPDX-License-Identifier = "AGPL-3.0-or-later"

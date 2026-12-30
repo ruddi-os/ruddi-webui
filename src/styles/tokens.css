@@ -1,0 +1,175 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/*
+ * RuDDI design tokens. Brand source: branding/ruddi-logo/final/README.md
+ * Palette "copper that rusts and patinates": Ink #0F1A2B, Oxide #D4561E,
+ * Patina #2A9D8F, Paper #F6F3EE, Slate #5B6B7F / #9FB0C2.
+ *
+ * Contrast (WCAG 2.x), checked when these were chosen:
+ *   light  text #0F1A2B on bg #F6F3EE 15.8:1, muted #5B6B7F on bg 4.9:1, on surface 5.5:1
+ *          accent-strong #B4461A on white 5.5:1 (button text white on it 5.5:1)
+ *   dark   text #F6F3EE on surface #16233A 14.2:1, muted #9FB0C2 on surface 7.1:1
+ *          accent #E5682F with ink text 5.3:1, accent-strong #F08A5D on surface 6.4:1
+ * Chart series (allowed = patina, blocked = oxide) pass the dataviz palette validator
+ * in both modes: CVD dE 13.6 light / 13.9 dark, contrast >= 3:1 on the card surface.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Brand constants (never themed) */
+  --brand-ink: #0f1a2b;
+  --brand-oxide: #d4561e;
+  --brand-patina: #2a9d8f;
+  --brand-paper: #f6f3ee;
+
+  /* Surfaces */
+  --color-bg: #f6f3ee;
+  --color-surface: #ffffff;
+  --color-surface-2: #efeae2;
+  --color-surface-hover: #f1ece4;
+  --color-border: #e2dcd2;
+  --color-border-strong: #c9c1b4;
+
+  /* Text */
+  --color-text: #0f1a2b;
+  --color-text-muted: #5b6b7f;
+  --color-text-on-accent: #ffffff;
+
+  /* Accent (oxide) and secondary (patina) */
+  --color-accent: #d4561e;
+  --color-accent-strong: #b4461a;
+  --color-accent-soft: #f8e4d9;
+  --color-primary-bg: #b4461a;
+  --color-primary-bg-hover: #9c3c16;
+  --color-patina: #2a9d8f;
+  --color-patina-strong: #1f7a70;
+  --color-patina-soft: #dcefec;
+
+  /* Status: the dot or icon carries the hue, text stays in --color-text */
+  --color-good: #0b8a1f;
+  --color-warning: #e09c00;
+  --color-serious: #e5733f;
+  --color-critical: #c9302c;
+  --color-good-soft: #e1f2e3;
+  --color-warning-soft: #fbefd2;
+  --color-critical-soft: #f9e0df;
+
+  /* Charts */
+  --chart-allowed: #2a9d8f;
+  --chart-blocked: #d4561e;
+  --chart-grid: #ebe6dd;
+  --chart-axis: #c9c1b4;
+
+  /* Focus ring: 3:1 against both surfaces */
+  --focus-ring: #b4461a;
+
+  /* Shape and depth */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 1px 2px rgb(15 26 43 / 6%), 0 1px 1px rgb(15 26 43 / 4%);
+  --shadow-pop: 0 8px 24px rgb(15 26 43 / 14%);
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Type. No web fonts: the UI must work offline on the Pi and stay inside the
+   * bundle budget. The logo wordmark is outlined in the SVGs. */
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif;
+  --font-mono:
+    ui-monospace, 'SF Mono', 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-hero: 3rem;
+
+  /* Layout */
+  --sidebar-width: 248px;
+  --topbar-height: 56px;
+  --content-max: 1280px;
+}
+
+/* Dark values are declared twice: once for the OS setting, once for the theme toggle,
+ * which must win both ways. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme='light'])) {
+    color-scheme: dark;
+    --color-bg: #0f1a2b;
+    --color-surface: #16233a;
+    --color-surface-2: #1d2c45;
+    --color-surface-hover: #1f3049;
+    --color-border: #2a3a55;
+    --color-border-strong: #3c4f6e;
+    --color-text: #f6f3ee;
+    --color-text-muted: #9fb0c2;
+    --color-text-on-accent: #0f1a2b;
+    --color-accent: #e5682f;
+    --color-accent-strong: #f08a5d;
+    --color-accent-soft: #3a2a26;
+    --color-primary-bg: #e5682f;
+    --color-primary-bg-hover: #f08a5d;
+    --color-patina: #3bb3a3;
+    --color-patina-strong: #4fc3b3;
+    --color-patina-soft: #17363a;
+    --color-good: #3cc152;
+    --color-warning: #fbb315;
+    --color-serious: #f18a59;
+    --color-critical: #f0625f;
+    --color-good-soft: #173a2a;
+    --color-warning-soft: #3a3320;
+    --color-critical-soft: #3e2329;
+    --chart-allowed: #3bb3a3;
+    --chart-blocked: #e5682f;
+    --chart-grid: #24344f;
+    --chart-axis: #3c4f6e;
+    --focus-ring: #f08a5d;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 30%);
+    --shadow-pop: 0 8px 24px rgb(0 0 0 / 45%);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0f1a2b;
+  --color-surface: #16233a;
+  --color-surface-2: #1d2c45;
+  --color-surface-hover: #1f3049;
+  --color-border: #2a3a55;
+  --color-border-strong: #3c4f6e;
+  --color-text: #f6f3ee;
+  --color-text-muted: #9fb0c2;
+  --color-text-on-accent: #0f1a2b;
+  --color-accent: #e5682f;
+  --color-accent-strong: #f08a5d;
+  --color-accent-soft: #3a2a26;
+  --color-primary-bg: #e5682f;
+  --color-primary-bg-hover: #f08a5d;
+  --color-patina: #3bb3a3;
+  --color-patina-strong: #4fc3b3;
+  --color-patina-soft: #17363a;
+  --color-good: #3cc152;
+  --color-warning: #fbb315;
+  --color-serious: #f18a59;
+  --color-critical: #f0625f;
+  --color-good-soft: #173a2a;
+  --color-warning-soft: #3a3320;
+  --color-critical-soft: #3e2329;
+  --chart-allowed: #3bb3a3;
+  --chart-blocked: #e5682f;
+  --chart-grid: #24344f;
+  --chart-axis: #3c4f6e;
+  --focus-ring: #f08a5d;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-pop: 0 8px 24px rgb(0 0 0 / 45%);
+}
